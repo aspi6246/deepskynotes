@@ -13,7 +13,7 @@ silently publishes stale notes, and git cannot warn you because objects_bw is
 gitignored. Bundling the steps here is the whole point of the script.
 
     1. build_bw_test.py        (catalogue repo)  objects/ -> objects_bw/, catalogue.tex
-    2. sync_catalogue_images.py (site repo)      images_bw/ -> catalogue/images/*.jpg
+    2. sync_catalogue_images.py (site repo)      images_bw/ -> catalogue/images/ (charts .png)
     3. convert_catalogue.py     (site repo)      objects_bw/ -> catalogue/**.html, objects.json
 
 Usage (from anywhere):

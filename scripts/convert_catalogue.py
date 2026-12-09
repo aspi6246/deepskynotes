@@ -279,10 +279,16 @@ def parse_tex_file(path: Path) -> dict | None:
     }
 
 
-def image_web_path(latex_path: str, constellation_slug: str) -> str:
+# The four B&W Stellarium charts are published as PNG; sync_catalogue_images.py
+# imports this so the two scripts cannot disagree. DSS plates and star-hop
+# charts stay JPEG.
+BW_CHART_EXT = '.png'
+
+
+def image_web_path(latex_path: str, constellation_slug: str, ext: str = '.jpg') -> str:
     if not latex_path:
         return ''
-    filename = Path(latex_path).stem + '.jpg'
+    filename = Path(latex_path).stem + ext
     return f"images/{constellation_slug}/{filename}"
 
 
@@ -360,10 +366,10 @@ FOOTER_HTML = '''<footer class="site-footer">
 def generate_object_page(obj: dict, prev_obj: dict | None, next_obj: dict | None) -> str:
     slug = obj['constellationSlug']
     dss_web = image_web_path(obj['dssImage'], slug)
-    ultrawide_web = image_web_path(obj.get('ultrawideImage', ''), slug)
-    wide_web = image_web_path(obj['wideImage'], slug)
-    finder_web = image_web_path(obj['finderImage'], slug)
-    ep_web = image_web_path(obj['epImage'], slug)
+    ultrawide_web = image_web_path(obj.get('ultrawideImage', ''), slug, BW_CHART_EXT)
+    wide_web = image_web_path(obj['wideImage'], slug, BW_CHART_EXT)
+    finder_web = image_web_path(obj['finderImage'], slug, BW_CHART_EXT)
+    ep_web = image_web_path(obj['epImage'], slug, BW_CHART_EXT)
     hop_web = image_web_path(obj.get('hopImage', ''), slug)
 
     bg_html = format_background(obj['background'])
