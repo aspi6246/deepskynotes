@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/style.css">
 </head>
-<body>
+<body class="object-page">
 
   <nav class="site-nav">
     <div class="nav-inner">
@@ -43,7 +43,8 @@
 
       <div class="object-header">
         <h1 class="mt-0">M 42 (EN)</h1>
-        <div class="object-constellation"><span class="type-badge en">Emission Nebula</span> in Orion</div>
+        <div class="object-constellation"><span class="type-badge en">Emission Nebula</span> in Orion
+          <button type="button" class="pdf-btn" title="Opens the print window: choose Save as PDF">Save as PDF</button></div>
       </div>
 
       <div class="object-specs-row">
@@ -110,9 +111,9 @@ apertures makes it the most-observed deep-sky object of all.</p>
         <p><strong>44-cm (Club 17.5-inch f/5):</strong> Centred almost on impulse as Orion cleared the eastern horizon. With the 31 mm low-power eyepiece, the combination of low magnification and the Club scope's aperture gave the nebula a sense of depth I had never seen before. It has been many years since I last looked through a large aperture, and I had forgotten how spectacular the views can be.<span class="obs-date">(Saturday, September 2025)</span></p>
       </div>
       
-      <h2 class="object-section-title">Charts</h2>
+      <h2 class="object-section-title charts-title">Charts</h2>
       <div class="charts-grid">
-        <div class="chart-cell chart-full">
+        <div class="chart-cell chart-full chart-field">
           <a href="../images/orion/m_42_field.png" target="_blank" rel="noopener" title="Open full-size chart in a new tab"><img src="../images/orion/m_42_field.png" alt="M 42 Telrad and finder chart" loading="lazy"></a>
           <div class="chart-caption">Telrad view (25° field, rings 4°, 2°, 0.5°; stars to mag 7) with the 9×50 finder field inset (4.4°, stars to mag 10). North up, east left.</div>
         </div>
@@ -149,5 +150,6 @@ apertures makes it the most-observed deep-sky object of all.</p>
     </div>
   </footer>
 
+  <script src="../../js/save-pdf.js"></script>
 </body>
 </html>

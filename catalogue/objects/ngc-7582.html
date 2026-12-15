@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/style.css">
 </head>
-<body>
+<body class="object-page">
 
   <nav class="site-nav">
     <div class="nav-inner">
@@ -43,7 +43,8 @@
 
       <div class="object-header">
         <h1 class="mt-0">NGC 7582 (AGN)</h1>
-        <div class="object-constellation"><span class="type-badge gal">Galaxy</span> in Grus</div>
+        <div class="object-constellation"><span class="type-badge gal">Galaxy</span> in Grus
+          <button type="button" class="pdf-btn" title="Opens the print window: choose Save as PDF">Save as PDF</button></div>
       </div>
 
       <div class="object-specs-row">
@@ -112,9 +113,9 @@ medium-power eyepiece takes in the three nearest galaxies together.</p>
         <p><strong>55-cm (Club 22-inch f/5 <em>Lord Sidious</em>):</strong> Good seeing and transparency, little wind. Lead galaxy of the Grus Triplet; all three fit comfortably in the 17 mm Nagler (164×, 0.50°) field. A highly inclined barred spiral (SBab), thicker through the core and thinning towards the edges, with a bright stellar-like point at the core. Oriented 10–4 o'clock in the field. Its two ≈12th-magnitude neighbours (NGC 7590 and NGC 7599) appear as elongated thicker patches of light.<span class="obs-date">(Friday, November 2026)</span></p>
       </div>
       
-      <h2 class="object-section-title">Charts</h2>
+      <h2 class="object-section-title charts-title">Charts</h2>
       <div class="charts-grid">
-        <div class="chart-cell chart-full">
+        <div class="chart-cell chart-full chart-field">
           <a href="../images/grus/ngc_7582_field.png" target="_blank" rel="noopener" title="Open full-size chart in a new tab"><img src="../images/grus/ngc_7582_field.png" alt="NGC 7582 Telrad and finder chart" loading="lazy"></a>
           <div class="chart-caption">Telrad view (25° field, rings 4°, 2°, 0.5°; stars to mag 7) with the 9×50 finder field inset (4.4°, stars to mag 10). North up, east left.</div>
         </div>
@@ -151,5 +152,6 @@ medium-power eyepiece takes in the three nearest galaxies together.</p>
     </div>
   </footer>
 
+  <script src="../../js/save-pdf.js"></script>
 </body>
 </html>

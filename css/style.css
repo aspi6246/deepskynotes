@@ -591,6 +591,23 @@ ul, ol { padding-left: 1.5em; }
   margin-bottom: 0;
 }
 
+/* "Save as PDF" button in the object header (js/save-pdf.js) */
+.pdf-btn {
+  margin-left: 12px;
+  padding: 5px 12px;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--accent-dim);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.pdf-btn:hover,
+.pdf-btn:focus-visible { border-color: var(--accent-hover); color: var(--accent-hover); }
+.pdf-btn:disabled { opacity: 0.6; cursor: default; }
+
 /* DSS plate — sized as a thumbnail alongside the specs table */
 .dss-plate {
   text-align: center;
@@ -1103,4 +1120,39 @@ ul, ol { padding-left: 1.5em; }
     color: black !important;
     border-color: #999 !important;
   }
+}
+
+/* --- Object pages as a PDF ----------------------------------
+   Page 1: details, photo, background, notes. Then one chart per page, with the
+   25-degree field chart on a landscape page. References follow the last chart.
+   Browsers without named pages keep the field chart on a portrait page. */
+@page object      { size: A4 portrait;  margin: 14mm; }
+@page object-wide { size: A4 landscape; margin: 12mm; }
+@media print {
+  .object-page {
+    page: object;
+    --text-primary: #000;
+    --text-secondary: #333;
+    --text-muted: #444;
+    --accent: #000;
+    --bg-notes: #fff;
+    --border: #999;
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+  .object-page .pdf-btn,
+  .object-page .charts-title { display: none; }
+  .object-page .page-content { min-height: 0; }
+  .object-page .type-badge { color: #000; background: none; border: 1px solid #999; }
+  .object-page .object-header { margin-bottom: 12px; }
+  .object-page .object-specs-row { display: block; margin-bottom: 12px; }
+  .object-page .specs-table-wrap { overflow: visible; margin-bottom: 14px; }
+  .object-page .dss-plate { max-width: none; margin: 0 auto; break-inside: avoid; }
+  .object-page .dss-plate img { width: 70mm; max-width: 70mm; margin: 0 auto; }
+  .object-page .object-section-title { margin-top: 16px; margin-bottom: 8px; }
+  .object-page .observing-notes { padding: 0 0 0 12px; border-radius: 0; margin-bottom: 12px; }
+  .object-page .charts-grid { display: block; margin: 0; break-inside: auto; }
+  .object-page .chart-full { break-before: page; }
+  .object-page .chart-field { page: object-wide; }
+  .object-page .chart-cell img { width: 100%; border: none; border-radius: 0; }
 }

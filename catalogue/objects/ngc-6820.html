@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/style.css">
 </head>
-<body>
+<body class="object-page">
 
   <nav class="site-nav">
     <div class="nav-inner">
@@ -43,7 +43,8 @@
 
       <div class="object-header">
         <h1 class="mt-0">NGC 6820 (EN)</h1>
-        <div class="object-constellation"><span class="type-badge en">Emission Nebula</span> in Vulpecula</div>
+        <div class="object-constellation"><span class="type-badge en">Emission Nebula</span> in Vulpecula
+          <button type="button" class="pdf-btn" title="Opens the print window: choose Save as PDF">Save as PDF</button></div>
       </div>
 
       <div class="object-specs-row">
@@ -106,9 +107,9 @@
         <p><strong>55-cm (Club 22-inch f/5 <em>Lord Sidious</em>):</strong> Good seeing and transparency. Little nebulosity visible around NGC 6823 in the 31 mm Nagler, and neither a UHC nor an OIII filter helped. The dust pillar seen in images was beyond me visually; a short smart-telescope stack taken the same night just begins to reveal the nebula and the dust lane.<span class="obs-date">(Saturday, October 2026)</span></p>
       </div>
       
-      <h2 class="object-section-title">Charts</h2>
+      <h2 class="object-section-title charts-title">Charts</h2>
       <div class="charts-grid">
-        <div class="chart-cell chart-full">
+        <div class="chart-cell chart-full chart-field">
           <a href="../images/vulpecula/ngc_6820_field.png" target="_blank" rel="noopener" title="Open full-size chart in a new tab"><img src="../images/vulpecula/ngc_6820_field.png" alt="NGC 6820 Telrad and finder chart" loading="lazy"></a>
           <div class="chart-caption">Telrad view (25° field, rings 4°, 2°, 0.5°; stars to mag 7) with the 9×50 finder field inset (4.4°, stars to mag 10). North up, east left.</div>
         </div>
@@ -145,5 +146,6 @@
     </div>
   </footer>
 
+  <script src="../../js/save-pdf.js"></script>
 </body>
 </html>

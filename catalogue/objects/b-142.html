@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/style.css">
 </head>
-<body>
+<body class="object-page">
 
   <nav class="site-nav">
     <div class="nav-inner">
@@ -43,7 +43,8 @@
 
       <div class="object-header">
         <h1 class="mt-0">B 142 (DN)</h1>
-        <div class="object-constellation"><span class="type-badge dn">Dark Nebula</span> in Aquila</div>
+        <div class="object-constellation"><span class="type-badge dn">Dark Nebula</span> in Aquila
+          <button type="button" class="pdf-btn" title="Opens the print window: choose Save as PDF">Save as PDF</button></div>
       </div>
 
       <div class="object-specs-row">
@@ -111,9 +112,9 @@ Tarazed (γ Aquilae).</p>
         <p>(Not yet observed)</p>
       </div>
       
-      <h2 class="object-section-title">Charts</h2>
+      <h2 class="object-section-title charts-title">Charts</h2>
       <div class="charts-grid">
-        <div class="chart-cell chart-full">
+        <div class="chart-cell chart-full chart-field">
           <a href="../images/aquila/b_142_field.png" target="_blank" rel="noopener" title="Open full-size chart in a new tab"><img src="../images/aquila/b_142_field.png" alt="B 142 Telrad and finder chart" loading="lazy"></a>
           <div class="chart-caption">Telrad view (25° field, rings 4°, 2°, 0.5°; stars to mag 7) with the 9×50 finder field inset (4.4°, stars to mag 10). North up, east left.</div>
         </div>
@@ -134,7 +135,7 @@ Tarazed (γ Aquilae).</p>
 </ul>
 
       <div class="object-nav">
-        <span></span>
+        <a href="b-139.html">&larr; B 139</a>
         <a href="../constellations/aquila.html" class="back-link">Aquila</a>
         <a href="b-143.html">B 143 &rarr;</a>
       </div>
@@ -150,5 +151,6 @@ Tarazed (γ Aquilae).</p>
     </div>
   </footer>
 
+  <script src="../../js/save-pdf.js"></script>
 </body>
 </html>

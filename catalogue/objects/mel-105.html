@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/style.css">
 </head>
-<body>
+<body class="object-page">
 
   <nav class="site-nav">
     <div class="nav-inner">
@@ -43,7 +43,8 @@
 
       <div class="object-header">
         <h1 class="mt-0">Mel 105 (OC)</h1>
-        <div class="object-constellation"><span class="type-badge oc">Open Cluster</span> in Carina</div>
+        <div class="object-constellation"><span class="type-badge oc">Open Cluster</span> in Carina
+          <button type="button" class="pdf-btn" title="Opens the print window: choose Save as PDF">Save as PDF</button></div>
       </div>
 
       <div class="object-specs-row">
@@ -115,9 +116,9 @@ Gems</em> (pp. 197–198).</p>
         <p><strong>30-cm (12-inch f/5):</strong> On my observing list courtesy of <em>Southern Gems</em>, paired with IC 2714.  Start by drawing a line between IC 2602 and λ Centauri, then pan about halfway along that line to pick out the unresolved hazy mass of IC 2714. With the 35 mm Panoptic both clusters fit in the same FOV and make a lovely contrast — IC 2714 a large dense disk of 60+ stars across ≈15', Mel 105 packed into just ≈5'.  A few of the brighter members of Mel 105 resolve easily; the rest need higher magnification.<span class="obs-date">(10 April 2026)</span></p>
       </div>
       
-      <h2 class="object-section-title">Charts</h2>
+      <h2 class="object-section-title charts-title">Charts</h2>
       <div class="charts-grid">
-        <div class="chart-cell chart-full">
+        <div class="chart-cell chart-full chart-field">
           <a href="../images/carina/mel_105_field.png" target="_blank" rel="noopener" title="Open full-size chart in a new tab"><img src="../images/carina/mel_105_field.png" alt="Mel 105 Telrad and finder chart" loading="lazy"></a>
           <div class="chart-caption">Telrad view (25° field, rings 4°, 2°, 0.5°; stars to mag 7) with the 9×50 finder field inset (4.4°, stars to mag 10). North up, east left.</div>
         </div>
@@ -154,5 +155,6 @@ Gems</em> (pp. 197–198).</p>
     </div>
   </footer>
 
+  <script src="../../js/save-pdf.js"></script>
 </body>
 </html>

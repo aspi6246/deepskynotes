@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/style.css">
 </head>
-<body>
+<body class="object-page">
 
   <nav class="site-nav">
     <div class="nav-inner">
@@ -43,7 +43,8 @@
 
       <div class="object-header">
         <h1 class="mt-0">NGC 3918 (PN)</h1>
-        <div class="object-constellation"><span class="type-badge pn">Planetary Nebula</span> in Centaurus</div>
+        <div class="object-constellation"><span class="type-badge pn">Planetary Nebula</span> in Centaurus
+          <button type="button" class="pdf-btn" title="Opens the print window: choose Save as PDF">Save as PDF</button></div>
       </div>
 
       <div class="object-specs-row">
@@ -115,9 +116,9 @@ gives the nebula its striking colour.</p>
         <p><strong>44-cm (Club 17.5-inch f/5):</strong> Easy to spot in the 26mm as an elongated disk among the stars — blinking with an OIII filter makes it jump out of the field. It forms a triangle with two other bright stars. A hint of blue — or perhaps an illusion, since the OIII lends the field stars a blue hue. At 13mm (171×, 0.6° TFOV) + OIII the disk is clearly not uniform: structure within the nebula, perhaps layers of gas.<span class="obs-date">(Friday, July 2026)</span></p>
       </div>
       
-      <h2 class="object-section-title">Charts</h2>
+      <h2 class="object-section-title charts-title">Charts</h2>
       <div class="charts-grid">
-        <div class="chart-cell chart-full">
+        <div class="chart-cell chart-full chart-field">
           <a href="../images/centaurus/ngc_3918_field.png" target="_blank" rel="noopener" title="Open full-size chart in a new tab"><img src="../images/centaurus/ngc_3918_field.png" alt="NGC 3918 Telrad and finder chart" loading="lazy"></a>
           <div class="chart-caption">Telrad view (25° field, rings 4°, 2°, 0.5°; stars to mag 7) with the 9×50 finder field inset (4.4°, stars to mag 10). North up, east left.</div>
         </div>
@@ -154,5 +155,6 @@ gives the nebula its striking colour.</p>
     </div>
   </footer>
 
+  <script src="../../js/save-pdf.js"></script>
 </body>
 </html>

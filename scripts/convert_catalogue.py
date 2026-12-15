@@ -455,9 +455,9 @@ def generate_object_page(obj: dict, prev_obj: dict | None, next_obj: dict | None
     charts_section = ''
     parts = []
 
-    def cell(src, alt, caption):
+    def cell(src, alt, caption, extra=''):
         return f'''
-        <div class="chart-cell chart-full">
+        <div class="chart-cell chart-full{extra}">
           <a href="../{src}" target="_blank" rel="noopener" title="Open full-size chart in a new tab"><img src="../{src}" alt="{obj['name']} {alt}" loading="lazy"></a>
           <div class="chart-caption">{caption}</div>
         </div>'''
@@ -468,7 +468,8 @@ def generate_object_page(obj: dict, prev_obj: dict | None, next_obj: dict | None
         # All three are full width (the author's choice, same day).
         parts.append(cell(field_web, 'Telrad and finder chart',
                           f'Telrad view (25° field, rings 4°, 2°, 0.5°; stars to mag {obj["fieldLimit"]}) with '
-                          'the 9×50 finder field inset (4.4°, stars to mag 10). North up, east left.'))
+                          'the 9×50 finder field inset (4.4°, stars to mag 10). North up, east left.',
+                          ' chart-field'))
         if hop_web:
             parts.append(cell(hop_web, 'star-hop chart',
                               'Star hop — green arrows are the route, grey dashed lines are cross-checks, grey '
@@ -512,7 +513,7 @@ def generate_object_page(obj: dict, prev_obj: dict | None, next_obj: dict | None
         </div>''')
     if parts:
         charts_section = f'''
-      <h2 class="object-section-title">Charts</h2>
+      <h2 class="object-section-title charts-title">Charts</h2>
       <div class="charts-grid">{''.join(parts)}
       </div>'''
 
@@ -556,7 +557,7 @@ def generate_object_page(obj: dict, prev_obj: dict | None, next_obj: dict | None
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/style.css">
 </head>
-<body>
+<body class="object-page">
 
   {NAV_HTML}
 
@@ -570,7 +571,8 @@ def generate_object_page(obj: dict, prev_obj: dict | None, next_obj: dict | None
 
       <div class="object-header">
         <h1 class="mt-0">{obj["displayName"]}</h1>
-        <div class="object-constellation">{type_badge} in {obj["constellation"]}</div>
+        <div class="object-constellation">{type_badge} in {obj["constellation"]}
+          <button type="button" class="pdf-btn" title="Opens the print window: choose Save as PDF">Save as PDF</button></div>
       </div>
 
       <div class="object-specs-row">
@@ -601,6 +603,7 @@ def generate_object_page(obj: dict, prev_obj: dict | None, next_obj: dict | None
 
   {FOOTER_HTML}
 
+  <script src="../../js/save-pdf.js"></script>
 </body>
 </html>'''
 

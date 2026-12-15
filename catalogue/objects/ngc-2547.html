@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/style.css">
 </head>
-<body>
+<body class="object-page">
 
   <nav class="site-nav">
     <div class="nav-inner">
@@ -43,7 +43,8 @@
 
       <div class="object-header">
         <h1 class="mt-0">NGC 2547 (OC)</h1>
-        <div class="object-constellation"><span class="type-badge oc">Open Cluster</span> in Vela</div>
+        <div class="object-constellation"><span class="type-badge oc">Open Cluster</span> in Vela
+          <button type="button" class="pdf-btn" title="Opens the print window: choose Save as PDF">Save as PDF</button></div>
       </div>
 
       <div class="object-specs-row">
@@ -110,9 +111,9 @@ Earth.</p>
         <p><strong>44-cm (Club 17.5-inch f/5):</strong> Start from the “False Cross” to find γ Velorum. γ Velorum itself is worth a look — a double with components 43 arcsec apart, the brighter a Wolf-Rayet star and the closest of its kind to Earth. Two bright stars beneath point to the double pair, completing the view. Using γ Vel as a finderscope marker, drift south ≈1° and pick up a bright knot of stars: NGC 2547 itself. About 25 arc-min wide and relatively sparse; two overlapping oval chains of stars form the bulk of the cluster.<span class="obs-date">(10 April 2026)</span></p>
       </div>
       
-      <h2 class="object-section-title">Charts</h2>
+      <h2 class="object-section-title charts-title">Charts</h2>
       <div class="charts-grid">
-        <div class="chart-cell chart-full">
+        <div class="chart-cell chart-full chart-field">
           <a href="../images/vela/ngc_2547_field.png" target="_blank" rel="noopener" title="Open full-size chart in a new tab"><img src="../images/vela/ngc_2547_field.png" alt="NGC 2547 Telrad and finder chart" loading="lazy"></a>
           <div class="chart-caption">Telrad view (25° field, rings 4°, 2°, 0.5°; stars to mag 7) with the 9×50 finder field inset (4.4°, stars to mag 10). North up, east left.</div>
         </div>
@@ -149,5 +150,6 @@ Earth.</p>
     </div>
   </footer>
 
+  <script src="../../js/save-pdf.js"></script>
 </body>
 </html>

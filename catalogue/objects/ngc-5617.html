@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/style.css">
 </head>
-<body>
+<body class="object-page">
 
   <nav class="site-nav">
     <div class="nav-inner">
@@ -43,7 +43,8 @@
 
       <div class="object-header">
         <h1 class="mt-0">NGC 5617 (OC)</h1>
-        <div class="object-constellation"><span class="type-badge oc">Open Cluster</span> in Centaurus</div>
+        <div class="object-constellation"><span class="type-badge oc">Open Cluster</span> in Centaurus
+          <button type="button" class="pdf-btn" title="Opens the print window: choose Save as PDF">Save as PDF</button></div>
       </div>
 
       <div class="object-specs-row">
@@ -114,9 +115,9 @@ Trumpler 22 0.5° to the south.</p>
 <p><strong>8-cm (SkyRover 80 mm f/7 APO refractor):</strong> With the 16 mm Nagler (35×, 2.3°) a trio of clusters shares the field: NGC 5617, Trumpler 22 and (I suspect) NGC 5606. NGC 5617 itself is not much more than a fuzzy patch, with a few of the brighter members resolved with averted vision. Easy to find by starting from Rigil Kent.<span class="obs-date">(Friday, September 2026)</span></p>
       </div>
       
-      <h2 class="object-section-title">Charts</h2>
+      <h2 class="object-section-title charts-title">Charts</h2>
       <div class="charts-grid">
-        <div class="chart-cell chart-full">
+        <div class="chart-cell chart-full chart-field">
           <a href="../images/centaurus/ngc_5617_field.png" target="_blank" rel="noopener" title="Open full-size chart in a new tab"><img src="../images/centaurus/ngc_5617_field.png" alt="NGC 5617 Telrad and finder chart" loading="lazy"></a>
           <div class="chart-caption">Telrad view (25° field, rings 4°, 2°, 0.5°; stars to mag 7) with the 9×50 finder field inset (4.4°, stars to mag 10). North up, east left.</div>
         </div>
@@ -153,5 +154,6 @@ Trumpler 22 0.5° to the south.</p>
     </div>
   </footer>
 
+  <script src="../../js/save-pdf.js"></script>
 </body>
 </html>

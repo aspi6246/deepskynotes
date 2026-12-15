@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/style.css">
 </head>
-<body>
+<body class="object-page">
 
   <nav class="site-nav">
     <div class="nav-inner">
@@ -43,7 +43,8 @@
 
       <div class="object-header">
         <h1 class="mt-0">NGC 5128 (AGN)</h1>
-        <div class="object-constellation"><span class="type-badge gal">Galaxy</span> in Centaurus</div>
+        <div class="object-constellation"><span class="type-badge gal">Galaxy</span> in Centaurus
+          <button type="button" class="pdf-btn" title="Opens the print window: choose Save as PDF">Save as PDF</button></div>
       </div>
 
       <div class="object-specs-row">
@@ -110,9 +111,9 @@ black hole at its core.</p>
         <p><strong>25-cm (Meade 10-inch LX200):</strong> A bright (mag 6.8) galactic core with the characteristic thick dusty spiral arm cutting across it, clearly visible even at the 10-inch.<span class="obs-date">(Friday, April 2025)</span></p>
       </div>
       
-      <h2 class="object-section-title">Charts</h2>
+      <h2 class="object-section-title charts-title">Charts</h2>
       <div class="charts-grid">
-        <div class="chart-cell chart-full">
+        <div class="chart-cell chart-full chart-field">
           <a href="../images/centaurus/ngc_5128_field.png" target="_blank" rel="noopener" title="Open full-size chart in a new tab"><img src="../images/centaurus/ngc_5128_field.png" alt="NGC 5128 Telrad and finder chart" loading="lazy"></a>
           <div class="chart-caption">Telrad view (25° field, rings 4°, 2°, 0.5°; stars to mag 7) with the 9×50 finder field inset (4.4°, stars to mag 10). North up, east left.</div>
         </div>
@@ -149,5 +150,6 @@ black hole at its core.</p>
     </div>
   </footer>
 
+  <script src="../../js/save-pdf.js"></script>
 </body>
 </html>

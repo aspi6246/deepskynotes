@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/style.css">
 </head>
-<body>
+<body class="object-page">
 
   <nav class="site-nav">
     <div class="nav-inner">
@@ -43,7 +43,8 @@
 
       <div class="object-header">
         <h1 class="mt-0">NGC 5189 (PN)</h1>
-        <div class="object-constellation"><span class="type-badge pn">Planetary Nebula</span> in Musca</div>
+        <div class="object-constellation"><span class="type-badge pn">Planetary Nebula</span> in Musca
+          <button type="button" class="pdf-btn" title="Opens the print window: choose Save as PDF">Save as PDF</button></div>
       </div>
 
       <div class="object-specs-row">
@@ -110,9 +111,9 @@ ejected mass at multiple angles.</p>
         <p><strong>25-cm (Meade 10-inch LX200):</strong> Telrad's outer ring on the top edge of the Coalsack; using <em>Sky Atlas 2000.0</em> (Map 25), found a 5–6 mag pair and an equilateral triangle of stars to plate-solve into the planetary. At 2.3' and mag 10.3 it jumps out immediately as an irregular shape with a bright core and surrounding nebulous halo. Switching to the 15 mm Panoptic + OIII filter dramatically improved contrast — internal structure became visible, with a bright extended central bar tapering into the halo giving the characteristic look of a barred spiral. A real pleasure even at this aperture.<span class="obs-date">(Saturday, August 2025)</span></p>
       </div>
       
-      <h2 class="object-section-title">Charts</h2>
+      <h2 class="object-section-title charts-title">Charts</h2>
       <div class="charts-grid">
-        <div class="chart-cell chart-full">
+        <div class="chart-cell chart-full chart-field">
           <a href="../images/musca/ngc_5189_field.png" target="_blank" rel="noopener" title="Open full-size chart in a new tab"><img src="../images/musca/ngc_5189_field.png" alt="NGC 5189 Telrad and finder chart" loading="lazy"></a>
           <div class="chart-caption">Telrad view (25° field, rings 4°, 2°, 0.5°; stars to mag 7) with the 9×50 finder field inset (4.4°, stars to mag 10). North up, east left.</div>
         </div>
@@ -149,5 +150,6 @@ ejected mass at multiple angles.</p>
     </div>
   </footer>
 
+  <script src="../../js/save-pdf.js"></script>
 </body>
 </html>

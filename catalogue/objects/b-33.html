@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/style.css">
 </head>
-<body>
+<body class="object-page">
 
   <nav class="site-nav">
     <div class="nav-inner">
@@ -43,7 +43,8 @@
 
       <div class="object-header">
         <h1 class="mt-0">B 33 — Horsehead Nebula (DN)</h1>
-        <div class="object-constellation"><span class="type-badge dn">Dark Nebula</span> in Orion</div>
+        <div class="object-constellation"><span class="type-badge dn">Dark Nebula</span> in Orion
+          <button type="button" class="pdf-btn" title="Opens the print window: choose Save as PDF">Save as PDF</button></div>
       </div>
 
       <div class="object-specs-row">
@@ -115,9 +116,9 @@ light-years away in the Orion molecular cloud complex.</p>
         <p><strong>56-cm (Club 22-inch f/3.5 “Lord Sidious”):</strong> First real test of the Club's new 22-inch Dob. Centred the telescope on the nearby reflection nebula <strong>NGC 2023</strong> (just below the Horsehead) and pushed Alnitak out of the FOV to reduce the glare. With the 31 mm Nagler (90×, 0.91^\circ TFOV) and no filter, the NGC 2023 reflection glow was immediately visible. Blinking with the UHC filter brought out the field; a chain of stars sitting above NGC 2023 helped confirm that the dark silhouette of the Horsehead was indeed in the FOV. An exciting first visual catch of B 33.<span class="obs-date">(11 April 2026)</span></p>
       </div>
       
-      <h2 class="object-section-title">Charts</h2>
+      <h2 class="object-section-title charts-title">Charts</h2>
       <div class="charts-grid">
-        <div class="chart-cell chart-full">
+        <div class="chart-cell chart-full chart-field">
           <a href="../images/orion/b_33_field.png" target="_blank" rel="noopener" title="Open full-size chart in a new tab"><img src="../images/orion/b_33_field.png" alt="B 33 — Horsehead Nebula Telrad and finder chart" loading="lazy"></a>
           <div class="chart-caption">Telrad view (25° field, rings 4°, 2°, 0.5°; stars to mag 7) with the 9×50 finder field inset (4.4°, stars to mag 10). North up, east left.</div>
         </div>
@@ -154,5 +155,6 @@ light-years away in the Orion molecular cloud complex.</p>
     </div>
   </footer>
 
+  <script src="../../js/save-pdf.js"></script>
 </body>
 </html>

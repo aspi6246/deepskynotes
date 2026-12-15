@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/style.css">
 </head>
-<body>
+<body class="object-page">
 
   <nav class="site-nav">
     <div class="nav-inner">
@@ -43,7 +43,8 @@
 
       <div class="object-header">
         <h1 class="mt-0">NGC 6164 (EN)</h1>
-        <div class="object-constellation"><span class="type-badge en">Emission Nebula</span> in Norma</div>
+        <div class="object-constellation"><span class="type-badge en">Emission Nebula</span> in Norma
+          <button type="button" class="pdf-btn" title="Opens the print window: choose Save as PDF">Save as PDF</button></div>
       </div>
 
       <div class="object-specs-row">
@@ -114,9 +115,9 @@ trio of stars, two of which merged to create the surrounding nebulosity.</p>
         <p><strong>44-cm (Club 17.5-inch f/5):</strong> Poor seeing and heavy dew — not a night for emission nebulae. Even so, a faint nebulosity created a haze around the 6th-magnitude central star (HD 148937), with a brighter lobe standing out on one side and the opposite lobe intermittent with averted vision. One to revisit with more aperture on a better night.<span class="obs-date">(Thursday, July 2026)</span></p>
       </div>
       
-      <h2 class="object-section-title">Charts</h2>
+      <h2 class="object-section-title charts-title">Charts</h2>
       <div class="charts-grid">
-        <div class="chart-cell chart-full">
+        <div class="chart-cell chart-full chart-field">
           <a href="../images/norma/ngc_6164_field.png" target="_blank" rel="noopener" title="Open full-size chart in a new tab"><img src="../images/norma/ngc_6164_field.png" alt="NGC 6164 Telrad and finder chart" loading="lazy"></a>
           <div class="chart-caption">Telrad view (25° field, rings 4°, 2°, 0.5°; stars to mag 7) with the 9×50 finder field inset (4.4°, stars to mag 10). North up, east left.</div>
         </div>
@@ -153,5 +154,6 @@ trio of stars, two of which merged to create the surrounding nebulosity.</p>
     </div>
   </footer>
 
+  <script src="../../js/save-pdf.js"></script>
 </body>
 </html>
