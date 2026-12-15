@@ -464,13 +464,9 @@ def generate_object_page(obj: dict, prev_obj: dict | None, next_obj: dict | None
         </div>'''
 
     if field_web:
-        # Design D, in the book's order (set by the author 2026-12-15): eyepiece
-        # field, field chart, star hop. Widths match the mock-up the author approved.
-        if ep_web:
-            parts.append(cell(ep_web, 'eyepiece field',
-                              'Eyepiece field — 35 mm Panoptic on the 12-inch f/5 (43×, 1.48° true field), '
-                              'turned 180° as the Newtonian shows it: north down, east right. Stars to about '
-                              'mag 10.5, objects at their true size.', '62%'))
+        # Design D. Site order (set by the author 2026-12-15): field chart, star hop,
+        # eyepiece field last. The book differs: it prints the eyepiece field first.
+        # Widths match the mock-up the author approved.
         parts.append(cell(field_web, 'Telrad and finder chart',
                           f'Telrad view (25° field, rings 4°, 2°, 0.5°; stars to mag {obj["fieldLimit"]}) with '
                           'the 9×50 finder field inset (4.4°, stars to mag 10). North up, east left.'))
@@ -478,6 +474,11 @@ def generate_object_page(obj: dict, prev_obj: dict | None, next_obj: dict | None
             parts.append(cell(hop_web, 'star-hop chart',
                               'Star hop — green arrows are the route, grey dashed lines are cross-checks, grey '
                               'circle is the 9×50 finder field. North up, east left.', '80%'))
+        if ep_web:
+            parts.append(cell(ep_web, 'eyepiece field',
+                              'Eyepiece field — 35 mm Panoptic on the 12-inch f/5 (43×, 1.48° true field), '
+                              'turned 180° as the Newtonian shows it: north down, east right. Stars to about '
+                              'mag 10.5, objects at their true size.', '62%'))
         hop_web = ultrawide_web = wide_web = finder_web = ep_web = ''
 
     if hop_web:
