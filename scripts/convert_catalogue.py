@@ -455,10 +455,9 @@ def generate_object_page(obj: dict, prev_obj: dict | None, next_obj: dict | None
     charts_section = ''
     parts = []
 
-    def cell(src, alt, caption, width=''):
-        style = f' style="max-width:{width};margin:0 auto"' if width else ''
+    def cell(src, alt, caption):
         return f'''
-        <div class="chart-cell chart-full"{style}>
+        <div class="chart-cell chart-full">
           <a href="../{src}" target="_blank" rel="noopener" title="Open full-size chart in a new tab"><img src="../{src}" alt="{obj['name']} {alt}" loading="lazy"></a>
           <div class="chart-caption">{caption}</div>
         </div>'''
@@ -466,19 +465,19 @@ def generate_object_page(obj: dict, prev_obj: dict | None, next_obj: dict | None
     if field_web:
         # Design D. Site order (set by the author 2026-12-15): field chart, star hop,
         # eyepiece field last. The book differs: it prints the eyepiece field first.
-        # Widths match the mock-up the author approved.
+        # All three are full width (the author's choice, same day).
         parts.append(cell(field_web, 'Telrad and finder chart',
                           f'Telrad view (25° field, rings 4°, 2°, 0.5°; stars to mag {obj["fieldLimit"]}) with '
                           'the 9×50 finder field inset (4.4°, stars to mag 10). North up, east left.'))
         if hop_web:
             parts.append(cell(hop_web, 'star-hop chart',
                               'Star hop — green arrows are the route, grey dashed lines are cross-checks, grey '
-                              'circle is the 9×50 finder field. North up, east left.', '80%'))
+                              'circle is the 9×50 finder field. North up, east left.'))
         if ep_web:
             parts.append(cell(ep_web, 'eyepiece field',
                               'Eyepiece field — 35 mm Panoptic on the 12-inch f/5 (43×, 1.48° true field), '
                               'turned 180° as the Newtonian shows it: north down, east right. Stars to about '
-                              'mag 10.5, objects at their true size.', '62%'))
+                              'mag 10.5, objects at their true size.'))
         hop_web = ultrawide_web = wide_web = finder_web = ep_web = ''
 
     if hop_web:
