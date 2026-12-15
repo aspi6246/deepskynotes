@@ -11,6 +11,17 @@ catalogue/images/<constellation-slug>/ (slug = lowercase constellation):
     <slug>_hop.jpg        from  Private Repo/images/<Const>/       (full 1536 px,
                           colour; only objects with a star-hop chart)
 
+Design D (from 2026-12-15) replaces the Stellarium screenshots for every
+object whose charts are rendered (scripts/chartd/build_charts.py):
+
+    <slug>_field.png      from  Private Repo/charts/<Const>/   16-grey, full 300 dpi
+    <slug>_ep.png         ditto                                16-grey, no crop
+    <slug>_hop.png        ditto                                32-colour palette
+
+For those objects the old images_bw set and images/<Const>/<slug>_hop.png are
+not synced (the design D _ep.png has the same name as the old one, and the
+page no longer shows the rest). Files already on the site are left alone.
+
 The charts are published at full resolution so readers can zoom in and print
 them. 1920 px across an A4 page is ~270 dpi. Until 2026-12-09 they were
 shrunk to 1200 px, and the eyepiece view to 600, which blurred the labels.
@@ -65,7 +76,25 @@ OCULAR_CROP_ASPECT = 1120 / 1080              # circle plus a 20 px margin a sid
 OCULAR_VIEWS = ('_finder', '_ep')
 
 # Longest first: 'mel_96_ultrawide' must not be matched by '_wide'.
-IMAGE_SUFFIXES = ('_ultrawide', '_finder', '_wide', '_dss', '_hop', '_ep')
+IMAGE_SUFFIXES = ('_ultrawide', '_finder', '_field', '_wide', '_dss', '_hop', '_ep')
+
+HOP_COLOURS = 32            # design D hop: palette PNG, sharp lines and text
+
+
+def designd_objects(const: str) -> set[str]:
+    """Slugs with a rendered design D set (field + eyepiece) in charts/<Const>/."""
+    d = CAT / 'charts' / const
+    if not d.is_dir():
+        return set()
+    return {p.stem[:-len('_field')] for p in d.glob('*_field.png')
+            if (d / (p.stem[:-len('_field')] + '_ep.png')).exists()}
+
+
+def colour_chart_png(src: Path, dst: Path):
+    """Design D hop chart as a 32-colour palette PNG (JPEG blurs thin lines)."""
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    with Image.open(src) as img:
+        img.convert('RGB').quantize(HOP_COLOURS, method=Image.Quantize.MEDIANCUT).save(dst, 'PNG', optimize=True)
 
 
 def bw_chart_png(src: Path, dst: Path, crop_ocular: bool):
@@ -99,11 +128,16 @@ def sync(force: bool = False):
 
     allowed = chapter_referenced()
     t0 = time.time()
-    for const_dir in sorted((CAT / 'images_bw').iterdir()):
-        if not const_dir.is_dir() or const_dir.name == 'constellation_art':
-            continue
-        const = const_dir.name
+    const_dirs = {p.name: p for p in (CAT / 'images_bw').iterdir()
+                  if p.is_dir() and p.name != 'constellation_art'}
+    if (CAT / 'charts').is_dir():
+        for p in (CAT / 'charts').iterdir():
+            if p.is_dir() and not p.name.startswith('_'):
+                const_dirs.setdefault(p.name, p)
+    for const in sorted(const_dirs):
+        const_dir = CAT / 'images_bw' / const
         slug = const.lower()
+        dd = designd_objects(const)
 
         def wanted(src: Path) -> bool:
             nonlocal ghosts
@@ -112,8 +146,21 @@ def sync(force: bool = False):
                 return False
             return True
 
-        for src in sorted(const_dir.glob('*.png')):
-            if not wanted(src):
+        for src in sorted((CAT / 'charts' / const).glob('*.png')):
+            if object_slug(src.stem) not in dd or not wanted(src):
+                continue
+            dst = DEST / slug / src.name
+            if up_to_date(src, dst):
+                skipped += 1
+                continue
+            if src.stem.endswith('_hop'):
+                colour_chart_png(src, dst)
+            else:
+                bw_chart_png(src, dst, crop_ocular=False)
+            done += 1
+
+        for src in sorted(const_dir.glob('*.png')) if const_dir.is_dir() else []:
+            if object_slug(src.stem) in dd or not wanted(src):
                 continue
             dst = DEST / slug / (src.stem + BW_CHART_EXT)
             if up_to_date(src, dst):
@@ -134,7 +181,7 @@ def sync(force: bool = False):
                 optimize_image(src, dst, MAX_WIDTH_DSS)
                 done += 1
             for src in sorted(colour_dir.glob('*_hop.png')):
-                if not wanted(src):
+                if object_slug(src.stem) in dd or not wanted(src):
                     continue
                 dst = DEST / slug / (src.stem + '.jpg')
                 if up_to_date(src, dst):

@@ -218,6 +218,20 @@ def parse_tex_file(path: Path) -> dict | None:
     if m:
         hop_image = m.group(1)
 
+    # Design D (2026-12-15): \eyepiecepage, \fieldchartpage[limit] and
+    # \starhoppage, all from charts/<Const>/ (scripts/chartd/ in the catalogue
+    # repo). They replace the three Stellarium screenshots, so an object has
+    # either these or the old set, never both.
+    field_image = ''
+    field_limit = ''
+    m = re.search(r'\\fieldchartpage(?:\[([^\]]*)\])?\{([^}]+)\}', text)
+    if m:
+        field_limit = m.group(1) or '7'
+        field_image = m.group(2)
+    m = re.search(r'\\eyepiecepage\{([^}]+)\}', text)
+    if m:
+        ep_image = m.group(1)
+
     bg_text = ''
     m = re.search(r'\\background\s*\n(.*?)(?=\\mynotes|\\observed|\\refs|\\clearpage|$)', text, re.DOTALL)
     if m:
@@ -273,6 +287,8 @@ def parse_tex_file(path: Path) -> dict | None:
         'finderImage': finder_image,
         'epImage': ep_image,
         'hopImage': hop_image,
+        'fieldImage': field_image,
+        'fieldLimit': field_limit,
         'background': bg_text,
         'notes': notes_text,
         'refs': refs,
@@ -280,9 +296,15 @@ def parse_tex_file(path: Path) -> dict | None:
 
 
 # The four B&W Stellarium charts are published as PNG; sync_catalogue_images.py
-# imports this so the two scripts cannot disagree. DSS plates and star-hop
-# charts stay JPEG.
+# imports this so the two scripts cannot disagree. DSS plates and the old
+# star-hop charts stay JPEG. Design D charts are all PNG: the field chart and
+# eyepiece field as 16-grey palettes, the hop chart as a 32-colour palette
+# (JPEG blurs its thin route lines and small labels, and is no smaller).
 BW_CHART_EXT = '.png'
+
+
+def is_designd(latex_path: str) -> bool:
+    return latex_path.replace('\\', '/').startswith('charts/')
 
 
 def image_web_path(latex_path: str, constellation_slug: str, ext: str = '.jpg') -> str:
@@ -370,7 +392,9 @@ def generate_object_page(obj: dict, prev_obj: dict | None, next_obj: dict | None
     wide_web = image_web_path(obj['wideImage'], slug, BW_CHART_EXT)
     finder_web = image_web_path(obj['finderImage'], slug, BW_CHART_EXT)
     ep_web = image_web_path(obj['epImage'], slug, BW_CHART_EXT)
-    hop_web = image_web_path(obj.get('hopImage', ''), slug)
+    hop_web = image_web_path(obj.get('hopImage', ''), slug,
+                             BW_CHART_EXT if is_designd(obj.get('hopImage', '')) else '.jpg')
+    field_web = image_web_path(obj.get('fieldImage', ''), slug, BW_CHART_EXT)
 
     bg_html = format_background(obj['background'])
     notes_html = format_notes(obj['notes'])
@@ -430,6 +454,32 @@ def generate_object_page(obj: dict, prev_obj: dict | None, next_obj: dict | None
 
     charts_section = ''
     parts = []
+
+    def cell(src, alt, caption, width=''):
+        style = f' style="max-width:{width};margin:0 auto"' if width else ''
+        return f'''
+        <div class="chart-cell chart-full"{style}>
+          <a href="../{src}" target="_blank" rel="noopener" title="Open full-size chart in a new tab"><img src="../{src}" alt="{obj['name']} {alt}" loading="lazy"></a>
+          <div class="chart-caption">{caption}</div>
+        </div>'''
+
+    if field_web:
+        # Design D, in the book's order (set by the author 2026-12-15): eyepiece
+        # field, field chart, star hop. Widths match the mock-up the author approved.
+        if ep_web:
+            parts.append(cell(ep_web, 'eyepiece field',
+                              'Eyepiece field — 35 mm Panoptic on the 12-inch f/5 (43×, 1.48° true field), '
+                              'turned 180° as the Newtonian shows it: north down, east right. Stars to about '
+                              'mag 10.5, objects at their true size.', '62%'))
+        parts.append(cell(field_web, 'Telrad and finder chart',
+                          f'Telrad view (25° field, rings 4°, 2°, 0.5°; stars to mag {obj["fieldLimit"]}) with '
+                          'the 9×50 finder field inset (4.4°, stars to mag 10). North up, east left.'))
+        if hop_web:
+            parts.append(cell(hop_web, 'star-hop chart',
+                              'Star hop — green arrows are the route, grey dashed lines are cross-checks, grey '
+                              'circle is the 9×50 finder field. North up, east left.', '80%'))
+        hop_web = ultrawide_web = wide_web = finder_web = ep_web = ''
+
     if hop_web:
         parts.append(f'''
         <div class="chart-cell chart-full">
@@ -458,7 +508,7 @@ def generate_object_page(obj: dict, prev_obj: dict | None, next_obj: dict | None
         parts.append(f'''
         <div class="chart-cell">
           <a href="../{ep_web}" target="_blank" rel="noopener" title="Open full-size chart in a new tab"><img src="../{ep_web}" alt="{obj['name']} eyepiece view" loading="lazy"></a>
-          <div class="chart-caption">Eyepiece view — 35 mm Panoptic on 12-inch f/5 (1.6° TFOV)</div>
+          <div class="chart-caption">Eyepiece view — 35 mm Panoptic on 12-inch f/5 (1.48° TFOV)</div>
         </div>''')
     if parts:
         charts_section = f'''
