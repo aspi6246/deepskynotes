@@ -21,7 +21,20 @@ GREEK = {
     r'\psi': 'ψ', r'\omega': 'ω',
     r'\Alpha': 'Α', r'\Beta': 'Β', r'\Gamma': 'Γ',
     r'\Delta': 'Δ', r'\Omega': 'Ω',
+    r'\varepsilon': 'ε', r'\vartheta': 'θ', r'\varphi': 'φ',
 }
+
+SUPERSCRIPT = str.maketrans('0123456789', '⁰¹²³⁴⁵⁶⁷⁸⁹')
+
+
+def plain_maths(text: str) -> str:
+    """LaTeX symbols that can sit anywhere in a formula, so they are replaced on
+    their own, not only as a whole $...$ group."""
+    text = re.sub(r'\^\{?\\circ\}?', '°', text)
+    text = text.replace('\\textdegree{}', '°').replace('\\textdegree', '°')
+    text = re.sub(r'\\approx(?![A-Za-z])', '≈', text)
+    text = re.sub(r'\^\{?(\d+)\}?', lambda m: m.group(1).translate(SUPERSCRIPT), text)
+    return text
 
 TYPE_LABELS = {
     'GC': 'Globular Cluster', 'OC': 'Open Cluster', 'PN': 'Planetary Nebula',
@@ -57,7 +70,7 @@ def clean_latex(text: str) -> str:
         text = text.replace(f'${cmd}$', char)
         text = text.replace(cmd, char)
     text = re.sub(r'\$\\sim\$', '~', text)
-    text = re.sub(r'\$\\approx\$', '≈', text)
+    text = plain_maths(text)
     text = re.sub(r'\$([^$]*)\$', lambda m: m.group(1), text)
     text = text.replace('\\,', ' ')
     text = text.replace('{,}', ',')
@@ -65,10 +78,9 @@ def clean_latex(text: str) -> str:
     text = text.replace('--', '–')
     text = text.replace("``", '“')
     text = text.replace("''", '”')
-    text = text.replace('\\textdegree', '°')
     text = text.replace('\\texttimes', '×')
     text = text.replace('\\times', '×')
-    text = text.replace('\\%', '%')
+    text = text.replace('\\%', '%').replace('\\&', '&amp;')
     text = re.sub(r'\\[a-zA-Z]+\{([^}]*)\}', r'\1', text)
     text = re.sub(r'\\(smallskip|medskip|bigskip|clearpage|par|noindent)\b', '', text)
     text = text.replace('\\\\', '<br>')
@@ -85,7 +97,7 @@ def clean_spec_field(val: str) -> str:
     val = val.replace("''", '″')
     val = val.replace("'", '′')
     val = val.replace('"', '″')
-    val = val.replace(r'\textdegree', '°')
+    val = plain_maths(val)
     val = val.replace(r'\times', '×')
     return val.strip()
 
